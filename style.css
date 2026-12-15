@@ -1,0 +1,149 @@
+body {
+  margin: 0;
+  background: white;
+  color: black;
+  text-align: center;
+  font: clamp(1.0625rem, 4.7vw, 1.3125rem)/1.45 "Times New Roman", Times, serif;
+}
+
+h1 {
+  margin: 0 0 2rem;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: normal;
+  font-weight: normal;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+a {
+  color: #0000ee;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.15em;
+}
+
+/* Homepage */
+.home {
+  padding: 21vh 0 1rem;
+  padding-top: clamp(1rem, 50svh - 11rem, 21svh);
+  line-height: normal;
+}
+
+.home h1 {
+  margin-bottom: 0.4em;
+}
+
+.home a {
+  display: inline-block;
+  padding: 0.45em;
+  font-size: 1.375rem;
+}
+
+pre {
+  width: max-content;
+  margin: min(6vh, 4rem) auto 0;
+  text-align: left;
+  font: bold min(2.2vw, 11px)/0.94 "Courier New", monospace;
+}
+
+@media (max-height: 480px) {
+  .home h1 { font-size: 2rem; margin-bottom: 0; }
+  pre { font-size: min(2.2vw, 2.5svh, 11px); }
+}
+
+/* Poetry list and individual poems */
+.poetry {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  padding: 2rem 1rem;
+}
+
+.poetry main {
+  margin: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+ol {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75em 0.35em;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font-size: clamp(1rem, 4.7vw, 1.3125rem);
+}
+
+li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+li span, time {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+li time {
+  margin-left: clamp(0rem, 10vw - 2rem, 2rem);
+  font-size: 0.93em;
+  white-space: nowrap;
+}
+
+.poetry:has(main > time) {
+  padding-top: 3.5rem;
+}
+
+main > time {
+  position: absolute;
+  top: 1rem;
+  right: clamp(1rem, 3vw, 2rem);
+  font-size: clamp(0.875rem, 3.8vw, 1rem);
+}
+
+.verses {
+  width: fit-content;
+  margin-inline: auto;
+  text-align: left;
+}
+
+p {
+  margin: 0;
+}
+
+p + p {
+  margin-top: 1.25em;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+nav a {
+  grid-column: 2;
+  min-width: 2.75rem;
+  line-height: 2.75rem;
+  padding: 0 0.35em;
+}
+
+nav a[rel] {
+  font-size: 1.25em;
+  text-decoration: none;
+}
+
+nav a[rel="prev"] {
+  grid-column: 1;
+  justify-self: end;
+}
+
+nav a[rel="next"] {
+  grid-column: 3;
+  justify-self: start;
+}
