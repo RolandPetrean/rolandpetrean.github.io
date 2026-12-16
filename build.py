@@ -25,6 +25,7 @@ def write_page(path, title, content, navigation, date_html=""):
 <html lang="ro">
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <link rel="stylesheet" href="{prefix}style.css">{script}
